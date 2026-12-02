@@ -1,34 +1,60 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Souq — سوق
 
-## About Laravel
+An Arabic-first, RTL storefront, built in public on **Laravel for Rust**.
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+This repository is the project for a build-in-public series: a real storefront written on the Rust
+port of Laravel — same conventions (Eloquent-style models, migrations, queues, Inertia), compiled
+instead of interpreted.
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+> **Status: early scaffold.** This is a fresh Laravel for Rust application. The storefront
+> (products, cart, checkout, orders) is being built in the open, feature by feature. Nothing here
+> is production-ready yet.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Stack
 
-## Learning Laravel
+| Layer | What |
+|---|---|
+| Framework | [Laravel for Rust](https://laravel.com/rust/docs) — `laravel-rust` 0.1, edition 2024 |
+| Frontend | Inertia + React 19 + TypeScript, Tailwind CSS 4, Vite |
+| Database | Postgres (SQLite driver available via the `database-sqlite` feature) |
+| Queue / cache | Redis, or the database driver |
+| Extras | Server-side rendering support, a WebGPU welcome scene (`vgpu`) |
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+## Layout
 
-## Code of Conduct
+- `src/app.rs` — application configuration, migrations, auth, routing and middleware
+- `src/routes/` — route definitions (`web.rs`, `api.rs`, `channels.rs`)
+- `src/http/handlers/` — request handlers, one module per resource
+- `src/models/`, `src/config/`, `src/console/` — models, config structs, console commands
+- `database/migrations/` — SQL migrations
+- `resources/js/pages/` — Inertia React pages
+- `tests/` — feature and component tests (`#[laravel::test]`)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Run it
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env      # set DATABASE_URL and REDIS_URL
+cargo run -- migrate      # or: laravel migrate
+npm install
+npm run dev               # server + queue worker + vite, together
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Other commands:
 
-## License
+```bash
+cargo test                      # tests
+cargo clippy --all-targets      # lint
+cargo fmt                       # format
+npm run types:check             # typecheck the frontend
+npm run build                   # build assets (build:ssr for SSR)
+```
 
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Following along
+
+The series covers routing, models and migrations, validation, Inertia pages, queues and workflows,
+and testing — the same ground as Laravel, in Rust. Notes and the AI-assisted workflow used to build
+it are in `AGENTS.md` and `.agents/skills/`.
+
+---
+
+Built by [Mohamed Haroun](https://github.com/mohamed-haroun) — [mohamedharoun.site](https://mohamedharoun.site)
